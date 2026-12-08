@@ -1,12 +1,12 @@
 # Software / Building
 
-This repository is the starting point for my software projects, experiments, and things I build.
+I am a Product Engineer focused on building software products and useful tools. This repository brings together my projects and experiments.
 
 ## Featured Project
 
 ### [Morshed](projects/morshed/README.md)
 
-Morshed is a mentorship and learning platform that helps people find direction and build practical skills with guidance from industry mentors. I built Morshed as its **Product Engineer** and serve as CEO.
+Morshed is a mentorship and learning platform that helps people find direction and build practical skills with guidance from industry mentors. I built the product and serve as its CEO.
 
 - [Visit the Morshed website](https://morshed.org/)
 - [Read the Morshed project overview](projects/morshed/README.md)
