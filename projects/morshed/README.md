@@ -4,7 +4,7 @@
 
 ## My Role
 
-I built Morshed and serve as its CEO. I lead the product and its development.
+**Product Engineer & CEO.** I built Morshed and lead the company.
 
 ## What It Does
 
