@@ -4,20 +4,18 @@ This repository is the starting point for my software projects, experiments, and
 
 ## Featured Project
 
-### [Morshed](https://morshed.org/)
+### [Morshed](projects/morshed/README.md)
 
-Morshed is a mentorship and learning platform that helps people find direction, build practical skills, and make progress with guidance from an industry mentor. I built Morshed as a real product, including a structured learning journey, practical tasks, and a student portal for tracking progress.
+Morshed is a mentorship and learning platform that helps people find direction and build practical skills with guidance from industry mentors. I built the product and serve as its CEO.
 
-Visit [morshed.org](https://morshed.org/) to explore the product.
+- [Visit the Morshed website](https://morshed.org/)
+- [Read the Morshed project overview](projects/morshed/README.md)
+- [Source repository (private)](https://github.com/hema12223/morshed)
 
-## Projects
+## More Projects
 
 Larger projects will live in their own repositories and be listed here with a short description and link. Smaller experiments can be organized here when that makes sense.
 
-## What each project will include
+## Project Documentation
 
-- A clear README explaining what it does and how to run it.
-- The technologies and tools used.
-- Screenshots or a demo link when useful.
-
-Additional projects and experiments will be added as they are ready to share.
+Project pages should explain the purpose, my role, and where to find a live demo or source repository when available.
