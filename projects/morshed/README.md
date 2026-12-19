@@ -15,6 +15,8 @@ Morshed connects learners with mentors and gives them a guided path for learning
 - [Visit the Morshed website](https://morshed.org/)
 - [View the original source repository](https://github.com/hema12223/morshed) — private repository; access is limited to collaborators.
 
+- [View the Morshed pitch deck](https://omaressam34.github.io/building/projects/morshed/pitch-deck/)
+
 ## Project Context
 
 This page is a portfolio overview of the product. The application source remains in its original repository; no product code is duplicated here.

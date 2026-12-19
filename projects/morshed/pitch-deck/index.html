@@ -1,0 +1,2599 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morshed (مُرشِد) — Investor & Accelerator Pitch Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0f12;
+        --card: #14191e;
+        --card-elevated: #182027;
+        --muted: #1c242b;
+        --border: #2b353e;
+        --primary: #00e676;
+        --primary-dark: #062416;
+        --secondary-bg: #102d23;
+        --secondary-fg: #70f0b0;
+        --accent-bg: #1b3329;
+        --fg: #ffffff;
+        --fg-muted: #8d9ca6;
+        --danger: #ff808b;
+        --danger-bg: rgba(255, 128, 139, 0.1);
+        --danger-border: rgba(255, 128, 139, 0.28);
+        --amber: #fcbb00;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html,
+      body {
+        background: #050709;
+        color: var(--fg);
+        font-family:
+          "Inter",
+          "IBM Plex Sans Arabic",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        line-height: 1.45;
+        overflow-x: hidden;
+      }
+
+      .arabic {
+        font-family: "IBM Plex Sans Arabic", sans-serif;
+        direction: rtl;
+      }
+
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* Viewer Chrome (Hidden when printing to PDF) */
+      .toolbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 56px;
+        background: rgba(11, 15, 18, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        z-index: 1000;
+      }
+
+      .toolbar-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .toolbar-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--fg);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .toolbar-badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--secondary-bg);
+        color: var(--primary);
+        border: 1px solid rgba(0, 230, 118, 0.25);
+      }
+
+      .toolbar-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn {
+        background: var(--card);
+        color: var(--fg);
+        border: 1px solid var(--border);
+        padding: 7px 13px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.15s ease;
+      }
+
+      .btn:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: var(--primary-dark);
+        border-color: var(--primary);
+      }
+
+      .btn-primary:hover {
+        background: #24ff91;
+        color: var(--primary-dark);
+      }
+
+      .slide-counter {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: var(--fg-muted);
+        min-width: 58px;
+        text-align: center;
+      }
+
+      /* Stage */
+      .deck-stage {
+        padding: 78px 24px 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+      }
+
+      body.present-mode .deck-stage {
+        padding: 64px 16px 16px;
+        min-height: 100vh;
+        justify-content: center;
+      }
+
+      body.present-mode .slide {
+        display: none;
+      }
+
+      body.present-mode .slide.active {
+        display: flex;
+      }
+
+      /* Fixed 16:9 Slide Canvas */
+      .slide {
+        width: 1280px;
+        height: 720px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 44px 56px 34px;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+        flex-shrink: 0;
+      }
+
+      /* Ambient technical grid & emerald glow */
+      .slide::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(43, 53, 62, 0.22) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(43, 53, 62, 0.22) 1px,
+            transparent 1px
+          );
+        background-size: 48px 48px;
+        mask-image: radial-gradient(
+          ellipse at 70% 15%,
+          rgba(0, 0, 0, 0.65) 0%,
+          rgba(0, 0, 0, 0.12) 65%,
+          transparent 100%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .slide::after {
+        content: "";
+        position: absolute;
+        top: -180px;
+        right: -140px;
+        width: 520px;
+        height: 520px;
+        background: radial-gradient(
+          circle,
+          rgba(0, 230, 118, 0.11) 0%,
+          rgba(0, 230, 118, 0.02) 45%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .slide > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Slide Header & Footer */
+      .slide-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--primary);
+        background: var(--secondary-bg);
+        border: 1px solid rgba(0, 230, 118, 0.25);
+        padding: 5px 12px;
+        border-radius: 999px;
+      }
+
+      .eyebrow-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--primary);
+        box-shadow: 0 0 8px var(--primary);
+      }
+
+      .brand-mini {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--fg-muted);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .slide-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .slide-title {
+        font-size: 36px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        margin-bottom: 10px;
+        color: var(--fg);
+      }
+
+      .slide-subtitle {
+        font-size: 16px;
+        color: var(--fg-muted);
+        max-width: 860px;
+        margin-bottom: 26px;
+      }
+
+      .highlight {
+        color: var(--primary);
+      }
+
+      .slide-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 14px;
+        border-top: 1px solid rgba(43, 53, 62, 0.7);
+        font-size: 11px;
+        color: var(--fg-muted);
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* Cards & Grids */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .grid-5 {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px 22px;
+      }
+
+      .card-emerald {
+        background: linear-gradient(
+          180deg,
+          rgba(16, 45, 35, 0.55) 0%,
+          rgba(20, 25, 30, 0.96) 100%
+        );
+        border: 1px solid rgba(0, 230, 118, 0.35);
+        border-radius: 14px;
+        padding: 20px 22px;
+        box-shadow: 0 0 24px rgba(0, 230, 118, 0.06);
+      }
+
+      .card-danger {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 128, 139, 0.07) 0%,
+          rgba(20, 25, 30, 0.96) 100%
+        );
+        border: 1px solid var(--danger-border);
+        border-radius: 14px;
+        padding: 20px 22px;
+      }
+
+      .card-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--fg);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .card-text {
+        font-size: 13.5px;
+        color: var(--fg-muted);
+        line-height: 1.5;
+      }
+
+      .stat-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--primary);
+        line-height: 1.1;
+      }
+
+      .stat-label {
+        font-size: 12.5px;
+        color: var(--fg-muted);
+        margin-top: 6px;
+      }
+
+      .tag {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: 6px;
+        background: var(--muted);
+        color: var(--fg-muted);
+        border: 1px solid var(--border);
+      }
+
+      .tag-green {
+        background: var(--secondary-bg);
+        color: var(--secondary-fg);
+        border: 1px solid rgba(0, 230, 118, 0.25);
+      }
+
+      .tag-red {
+        background: var(--danger-bg);
+        color: var(--danger);
+        border: 1px solid var(--danger-border);
+      }
+
+      .num-circle {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: var(--secondary-bg);
+        border: 1px solid rgba(0, 230, 118, 0.3);
+        color: var(--primary);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .num-circle-red {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: var(--danger-bg);
+        border: 1px solid var(--danger-border);
+        color: var(--danger);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      /* Comparison Table */
+      table.comp-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        font-size: 13px;
+      }
+
+      .comp-table th,
+      .comp-table td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .comp-table th {
+        background: #101519;
+        color: var(--fg-muted);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .comp-table th.morshed-col,
+      .comp-table td.morshed-col {
+        background: rgba(16, 45, 35, 0.42);
+        border-left: 1px solid rgba(0, 230, 118, 0.35);
+        border-right: 1px solid rgba(0, 230, 118, 0.35);
+        color: var(--fg);
+        font-weight: 600;
+      }
+
+      .comp-table th.morshed-col {
+        color: var(--primary);
+        border-top: 2px solid var(--primary);
+      }
+
+      .comp-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .list-clean {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .list-clean li {
+        font-size: 13.5px;
+        color: var(--fg-muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+      }
+
+      .check {
+        color: var(--primary);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .cross {
+        color: var(--danger);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Print / PDF Styles */
+      @page {
+        size: 13.333in 7.5in;
+        margin: 0;
+      }
+
+      @media print {
+        html,
+        body {
+          background: var(--bg) !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        .toolbar {
+          display: none !important;
+        }
+        .deck-stage {
+          padding: 0 !important;
+          gap: 0 !important;
+          display: block !important;
+        }
+        .slide {
+          display: flex !important;
+          width: 13.333in !important;
+          height: 7.5in !important;
+          border: none !important;
+          border-radius: 0 !important;
+          box-shadow: none !important;
+          page-break-after: always !important;
+          break-after: page !important;
+        }
+        .slide:last-child {
+          page-break-after: auto !important;
+          break-after: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Viewer Toolbar (Hidden in PDF Print) -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="26"
+          height="26"
+          viewBox="0 0 128 128"
+        >
+          <rect
+            width="128"
+            height="128"
+            rx="26"
+            fill="#14191e"
+            stroke="#2b353e"
+            stroke-width="4"
+          />
+          <g fill="#00E676">
+            <circle cx="101" cy="24" r="12" />
+            <path
+              d="M15 53Q15 49 19 46L28 39Q31 37 35 40L72 70Q77 74 73 78L63 88Q60 91 56 88L38 73V108Q38 114 33 111L19 101Q15 98 15 93Z"
+            />
+            <path
+              d="M73 52L88 41Q92 38 96 41L109 50Q113 53 113 58V94Q113 99 109 102L96 111Q90 115 90 108V69L82 75Q79 78 75 75L65 66Q61 62 65 58Z"
+            />
+          </g>
+        </svg>
+        <div class="toolbar-title">
+          Morshed (<span class="arabic">مُرشِد</span>) Pitch Deck
+          <span class="toolbar-badge">11 SLIDES · 16:9</span>
+        </div>
+      </div>
+
+      <div class="toolbar-controls">
+        <button class="btn" id="modeToggleBtn" onclick="toggleMode()">
+          Presentation Mode
+        </button>
+        <button class="btn" onclick="prevSlide()">← Prev</button>
+        <span class="slide-counter" id="slideCounter">ALL / 11</span>
+        <button class="btn" onclick="nextSlide()">Next →</button>
+        <button class="btn btn-primary" onclick="window.print()">
+          Export PDF
+        </button>
+      </div>
+    </div>
+
+    <main class="deck-stage" id="deckStage">
+      <!-- ==================== SLIDE 1: COVER ==================== -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span>INVESTOR & ACCELERATOR PITCH DECK
+            · 2026</span
+          >
+          <span class="mono" style="font-size: 12px; color: var(--fg-muted)"
+            >https://morshed.org</span
+          >
+        </div>
+
+        <div class="slide-body" style="justify-content: center">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 24px;
+              margin-bottom: 28px;
+            "
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="84"
+              height="84"
+              viewBox="0 0 128 128"
+              style="filter: drop-shadow(0 0 24px rgba(0, 230, 118, 0.28))"
+            >
+              <rect
+                width="128"
+                height="128"
+                rx="28"
+                fill="#14191e"
+                stroke="rgba(0,230,118,0.35)"
+                stroke-width="3"
+              />
+              <g fill="#00E676">
+                <circle cx="101" cy="24" r="12" />
+                <path
+                  d="M15 53Q15 49 19 46L28 39Q31 37 35 40L72 70Q77 74 73 78L63 88Q60 91 56 88L38 73V108Q38 114 33 111L19 101Q15 98 15 93Z"
+                />
+                <path
+                  d="M73 52L88 41Q92 38 96 41L109 50Q113 53 113 58V94Q113 99 109 102L96 111Q90 115 90 108V69L82 75Q79 78 75 75L65 66Q61 62 65 58Z"
+                />
+              </g>
+            </svg>
+            <div>
+              <div style="display: flex; align-items: baseline; gap: 14px">
+                <h1
+                  style="
+                    font-size: 60px;
+                    font-weight: 800;
+                    letter-spacing: -0.03em;
+                    line-height: 1;
+                  "
+                >
+                  Morshed
+                </h1>
+                <span
+                  class="arabic"
+                  style="
+                    font-size: 44px;
+                    font-weight: 700;
+                    color: var(--primary);
+                  "
+                  >مُرشِد</span
+                >
+              </div>
+              <p
+                style="
+                  font-size: 16px;
+                  color: var(--secondary-fg);
+                  font-weight: 600;
+                  margin-top: 6px;
+                "
+              >
+                A little guidance. A clear next step.
+              </p>
+            </div>
+          </div>
+
+          <h2
+            style="
+              font-size: 32px;
+              font-weight: 700;
+              line-height: 1.25;
+              max-width: 920px;
+              margin-bottom: 26px;
+            "
+          >
+            Structured
+            <span class="highlight">3-Month 1-on-1 Tech Mentorship</span>
+            Bridging Scattered Tutorials and Real Engineering Careers across
+            MENA.
+          </h2>
+
+          <div class="grid-4" style="max-width: 1050px">
+            <div class="card">
+              <div class="stat-num" style="font-size: 24px">5 Tracks</div>
+              <div class="stat-label">
+                Web, Mobile, AI, Data &amp; Cybersecurity
+              </div>
+            </div>
+            <div class="card">
+              <div class="stat-num" style="font-size: 24px">90 Days</div>
+              <div class="stat-label">
+                Structured roadmap &amp; weekly milestones
+              </div>
+            </div>
+            <div class="card">
+              <div class="stat-num" style="font-size: 24px">Cap: 10</div>
+              <div class="stat-label">
+                Max students per mentor to protect quality
+              </div>
+            </div>
+            <div class="card-emerald">
+              <div class="stat-num" style="font-size: 24px">LIVE</div>
+              <div class="stat-label">
+                Platform deployed &amp; industry mentor network growing
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Morshed EdTech · Aswan, Egypt</span>
+          <span>morshedd846@gmail.com · +20 102 537 7219</span>
+          <span>01 / 11</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: 1. PROBLEM ==================== -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span>01 · THE PROBLEM</span
+          >
+          <div class="brand-mini">
+            MORSHED · <span class="arabic">مُرشِد</span>
+          </div>
+        </div>
+
+        <div class="slide-body">
+          <h2 class="slide-title">
+            Students Aren't Failing From Lack of Courses —
+            <span style="color: var(--danger)"
+              >They're Drowning in Directionlessness.</span
+            >
+          </h2>
+          <p class="slide-subtitle">
+            Millions of hours of free tutorials exist, yet CS students and
+            junior developers spend months studying without ever becoming
+            job-ready.
+          </p>
+
+          <div class="grid-2">
+            <div class="card-danger">
+              <div class="card-title">
+                <span class="num-circle-red">01</span> Tutorial Hell &amp;
+                Chronic Confusion
+              </div>
+              <p class="card-text">
+                Learners jump between 5+ courses, conflicting roadmaps, and
+                random YouTube playlists without knowing what to study next or
+                what the market actually hires for.
+              </p>
+            </div>
+            <div class="card-danger">
+              <div class="card-title">
+                <span class="num-circle-red">02</span> Burnout &amp; Zero
+                Accountability
+              </div>
+              <p class="card-text">
+                Self-learners start excited for 2 weeks, hit a technical blocker
+                with no one to ask, procrastinate, and drop out for months —
+                repeating the cycle over and over.
+              </p>
+            </div>
+            <div class="card-danger">
+              <div class="card-title">
+                <span class="num-circle-red">03</span> The
+                University-to-Industry Gap
+              </div>
+              <p class="card-text">
+                Academic coursework and basic tutorial clones don't match real
+                production standards, documentation, architecture trade-offs, or
+                engineering workflows.
+              </p>
+            </div>
+            <div class="card-danger">
+              <div class="card-title">
+                <span class="num-circle-red">04</span> Zero Personalized
+                Feedback
+              </div>
+              <p class="card-text">
+                Nobody reviews their work, catches flawed habits early, audits
+                their GitHub/CV, or tells them honestly whether they are ready
+                to pass a technical interview.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>01 · Problem</span>
+          <span
+            >Bootcamps charge 10K–30K EGP in crowded 40-person rooms — leaving
+            1-on-1 guidance inaccessible.</span
+          >
+          <span>02 / 11</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: 2. SOLUTION ==================== -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span>02 · THE SOLUTION</span
+          >
+          <div class="brand-mini">
+            MORSHED · <span class="arabic">مُرشِد</span>
+          </div>
+        </div>
+
+        <div class="slide-body">
+          <h2 class="slide-title">
+            1-on-1 Industry Mentorship Inside an
+            <span class="highlight">Accountability-First 90-Day System.</span>
+          </h2>
+          <p class="slide-subtitle">
+            Morshed pairs ambitious tech students with active practitioners for
+            structured 3-month cohorts — transforming confused learners into
+            confident, job-ready juniors.
+          </p>
+
+          <div class="grid-4" style="margin-bottom: 20px">
+            <div class="card-emerald">
+              <span class="tag tag-green" style="margin-bottom: 10px"
+                >OUTCOME 01</span
+              >
+              <div class="card-title">Direction &amp; Solid Foundations</div>
+              <p class="card-text">
+                Move beyond tutorial-hopping. Master core concepts and follow a
+                personalized roadmap shaped around real market needs.
+              </p>
+            </div>
+            <div class="card-emerald">
+              <span class="tag tag-green" style="margin-bottom: 10px"
+                >OUTCOME 02</span
+              >
+              <div class="card-title">Engineering Capabilities</div>
+              <p class="card-text">
+                Develop independent problem-solving, technical decision-making,
+                industry best practices, and production-level documentation.
+              </p>
+            </div>
+            <div class="card-emerald">
+              <span class="tag tag-green" style="margin-bottom: 10px"
+                >OUTCOME 03</span
+              >
+              <div class="card-title">Career Readiness</div>
+              <p class="card-text">
+                Graduate with completed practical projects, a strong CV &amp;
+                LinkedIn profile, mock interview feedback, and a clear next-year
+                roadmap.
+              </p>
+            </div>
+            <div class="card-emerald">
+              <span class="tag tag-green" style="margin-bottom: 10px"
+                >OUTCOME 04</span
+              >
+              <div class="card-title">Future-Ready in the AI Era</div>
+              <p class="card-text">
+                Learn how to integrate AI tools into real engineering workflows
+                to accelerate execution while keeping strong technical judgment.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding: 16px 22px;
+              background: #101519;
+            "
+          >
+            <div style="font-size: 14px; font-weight: 600; color: var(--fg)">
+              Why Mentors Say Yes:
+              <span style="color: var(--fg-muted); font-weight: 400"
+                >Strict 10-student cap + asynchronous workflow automation keeps
+                mentor time to ~6 hrs/week.</span
+              >
+            </div>
+            <span class="tag tag-green">~278 EGP / HOUR FOR MENTORS</span>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>02 · Solution</span>
+          <span
+            >Not another recorded video library — a live accountability
+            engine.</span
+          >
+          <span>03 / 11</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: 3. PRODUCT ==================== -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span>03 · THE PRODUCT</span
+          >
+          <div class="brand-mini">
+            MORSHED · <span class="arabic">مُرشِد</span>
+          </div>
+        </div>
+
+        <div class="slide-body">
+          <h2 class="slide-title">
+            Built as a
+            <span class="highlight">Dual-Sided Accountability Platform</span>
+            (Live at morshed.org)
+          </h2>
+          <p class="slide-subtitle">
+            Bilingual (EN/AR) web platform featuring dedicated Student &amp;
+            Mentor Portals engineered to replace messy WhatsApp chats and
+            prevent drop-off.
+          </p>
+
+          <div class="grid-3" style="margin-bottom: 18px">
+            <div class="card">
+              <div class="card-title">
+                <span class="num-circle">1</span> Choose Track &amp; Mentor
+              </div>
+              <p class="card-text">
+                Students explore 5 tech tracks, inspect vetted mentor profiles,
+                and submit a mentor request with transparent pricing.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span class="num-circle">2</span> Follow Personal Roadmap
+              </div>
+              <p class="card-text">
+                A 12-week personal roadmap with gated weekly milestones,
+                practical deliverables, and shared PDF resource packs.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span class="num-circle">3</span> 1-on-1 Sessions &amp; Feedback
+              </div>
+              <p class="card-text">
+                Scheduled Google Meet 1-on-1 calls plus continuous async chat
+                (text, images, voice) and code/work reviews.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-emerald" style="padding: 18px 22px">
+            <div
+              style="
+                font-size: 12px;
+                font-family: &quot;JetBrains Mono&quot;, monospace;
+                color: var(--primary);
+                font-weight: 700;
+                margin-bottom: 12px;
+                letter-spacing: 0.06em;
+              "
+            >
+              CORE PLATFORM RETENTION MECHANICS
+            </div>
+            <div class="grid-5">
+              <div
+                style="
+                  background: var(--bg);
+                  border: 1px solid var(--border);
+                  border-radius: 10px;
+                  padding: 12px;
+                "
+              >
+                <div
+                  style="font-size: 13px; font-weight: 700; margin-bottom: 4px"
+                >
+                  Daily Stand-ups
+                </div>
+                <div style="font-size: 11.5px; color: var(--fg-muted)">
+                  30-sec daily check-ins give mentors instant status across all
+                  10 students.
+                </div>
+              </div>
+              <div
+                style="
+                  background: var(--bg);
+                  border: 1px solid var(--border);
+                  border-radius: 10px;
+                  padding: 12px;
+                "
+              >
+                <div
+                  style="font-size: 13px; font-weight: 700; margin-bottom: 4px"
+                >
+                  Action Items
+                </div>
+                <div style="font-size: 11.5px; color: var(--fg-muted)">
+                  Post-meeting tasks turn directly into prioritized dashboard
+                  checklists.
+                </div>
+              </div>
+              <div
+                style="
+                  background: var(--bg);
+                  border: 1px solid var(--border);
+                  border-radius: 10px;
+                  padding: 12px;
+                "
+              >
+                <div
+                  style="font-size: 13px; font-weight: 700; margin-bottom: 4px"
+                >
+                  Weekly Gates
+                </div>
+                <div style="font-size: 11.5px; color: var(--fg-muted)">
+                  Next week stays locked until the mentor approves current
+                  deliverables.
+                </div>
+              </div>
+              <div
+                style="
+                  background: var(--bg);
+                  border: 1px solid var(--border);
+                  border-radius: 10px;
+                  padding: 12px;
+                "
+              >
+                <div
+                  style="font-size: 13px; font-weight: 700; margin-bottom: 4px"
+                >
+                  Mentor Notes
+                </div>
+                <div style="font-size: 11.5px; color: var(--fg-muted)">
+                  Private per-student notes surface automatically before every
+                  1-on-1 call.
+                </div>
+              </div>
+              <div
+                style="
+                  background: var(--bg);
+                  border: 1px solid var(--border);
+                  border-radius: 10px;
+                  padding: 12px;
+                "
+              >
+                <div
+                  style="font-size: 13px; font-weight: 700; margin-bottom: 4px"
+                >
+                  Progress Snapshots
+                </div>
+                <div style="font-size: 11.5px; color: var(--fg-muted)">
+                  Bi-weekly momentum summaries keep motivation high &amp; catch
+                  drops early.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>03 · Product</span>
+          <span
+            >Includes Mentor Portal, Admin Verification Flow, Referral System
+            &amp; Bilingual Dark/Light Modes</span
+          >
+          <span>04 / 11</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: 4. TARGET MARKET ==================== -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span>04 · TARGET MARKET</span
+          >
+          <div class="brand-mini">
+            MORSHED · <span class="arabic">مُرشِد</span>
+          </div>
+        </div>
+
+        <div class="slide-body">
+          <h2 class="slide-title">
+            Prove in <span class="highlight">Egypt</span>, Scale High-Margin
+            Into <span class="highlight">GCC / Saudi Arabia.</span>
+          </h2>
+          <p class="slide-subtitle">
+            Capturing Arabic-speaking tech students and fresh graduates across
+            the highest-demand software &amp; cybersecurity verticals.
+          </p>
+
+          <div class="grid-3" style="margin-bottom: 20px">
+            <div class="card">
+              <span class="tag" style="margin-bottom: 10px"
+                >BEACHHEAD · EGYPT</span
+              >
+              <div class="card-title">University CS &amp; Tech Learners</div>
+              <p class="card-text">
+                Ambitious CS/Engineering students, fresh grads, and self-taught
+                learners across Cairo, Alexandria, and underserved Upper Egypt
+                hubs (Aswan, Assiut, Sohag) seeking affordable 1-on-1 guidance.
+              </p>
+            </div>
+            <div class="card-emerald">
+              <span class="tag tag-green" style="margin-bottom: 10px"
+                >INITIAL 5 VERTICALS</span
+              >
+              <div class="card-title">High-Hiring Tech Tracks</div>
+              <ul class="list-clean" style="margin-top: 6px">
+                <li>
+                  <span class="check">▸</span> Web Development (Full-Stack /
+                  Front / Back)
+                </li>
+                <li>
+                  <span class="check">▸</span> Mobile App Development (Flutter)
+                </li>
+                <li>
+                  <span class="check">▸</span> Cybersecurity (Offensive &amp;
+                  Defensive)
+                </li>
+                <li>
+                  <span class="check">▸</span> Data Analysis (Power BI, SQL)
+                  &amp; AI / ML
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="tag" style="margin-bottom: 10px"
+                >EXPANSION · GCC / KSA</span
+              >
+              <div class="card-title">Vision 2030 &amp; Localization Wave</div>
+              <p class="card-text">
+                High purchasing power + tech Saudization mandates create urgent
+                demand for interview readiness. Local GCC bootcamps charge
+                15,000–40,000 SAR, leaving a huge gap for 1,500–2,200 SAR 1-on-1
+                cohorts.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card" style="padding: 16px 20px">
+              <div class="stat-num" style="font-size: 26px">150K EGP</div>
+              <div class="stat-label">
+                Cohort 1 Pilot Target (5 mentors × 10 students @ 3,000 EGP)
+              </div>
+            </div>
+            <div class="card" style="padding: 16px 20px">
+              <div class="stat-num" style="font-size: 26px">1.5M+ EGP</div>
+              <div class="stat-label">
+                Annual Egypt Run-Rate at 25 Active Mentors (2 cohorts/yr)
+              </div>
+            </div>
+            <div class="card-emerald" style="padding: 16px 20px">
+              <div class="stat-num" style="font-size: 26px">5–6×</div>
+              <div class="stat-label">
+                Revenue Per Seat Uplift Upon Saudi / GCC Tier Expansion
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>04 · Target Market</span>
+          <span
+            >Upper Egypt &amp; regional universities are starved for direct
+            access to Cairo &amp; Gulf engineers.</span
+          >
+          <span>05 / 11</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: 5. BUSINESS MODEL ==================== -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span>05 · BUSINESS MODEL &amp; UNIT
+            ECONOMICS</span
+          >
+          <div class="brand-mini">
+            MORSHED · <span class="arabic">مُرشِد</span>
+          </div>
+        </div>
+
+        <div class="slide-body">
+          <h2 class="slide-title">
+            Asset-Light Marketplace:
+            <span class="highlight"
+              >Zero Fixed Payroll, Strong Unit Economics.</span
+            >
+          </h2>
+          <p class="slide-subtitle">
+            Students pay per 3-month cohort; revenue is split cleanly with
+            practitioners so incentives align on mentor retention and quality.
+          </p>
+
+          <div class="grid-2" style="margin-bottom: 18px">
+            <div class="card-emerald">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 12px;
+                "
+              >
+                <span class="tag tag-green">COHORT 1 PRICING (EGYPT)</span>
+                <span
+                  class="mono"
+                  style="
+                    font-size: 12px;
+                    color: var(--fg-muted);
+                    text-decoration: line-through;
+                  "
+                  >Reg: 5,000 EGP</span
+                >
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: baseline;
+                  gap: 10px;
+                  margin-bottom: 10px;
+                "
+              >
+                <span class="stat-num" style="font-size: 44px">3,000 EGP</span>
+                <span style="color: var(--fg-muted); font-size: 14px"
+                  >/ 3-month cohort (~33 EGP / day)</span
+                >
+              </div>
+              <ul class="list-clean">
+                <li>
+                  <span class="check">✓</span
+                  ><span
+                    ><strong>66% Mentor Share (2,000 EGP / student):</strong>
+                    20,000 EGP per full 10-student cohort (~6,667 EGP/mo side
+                    income).</span
+                  >
+                </li>
+                <li>
+                  <span class="check">✓</span
+                  ><span
+                    ><strong
+                      >34% Morshed Take Rate (1,000 EGP / student):</strong
+                    >
+                    10,000 EGP net platform revenue per full mentor.</span
+                  >
+                </li>
+                <li>
+                  <span class="check">✓</span
+                  ><span
+                    ><strong>Mentor Hourly Rate:</strong> ~278 EGP/hr (~6
+                    hrs/week × 12 weeks) — beats Egypt mid-level base salary
+                    rates.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <span class="tag" style="margin-bottom: 12px"
+                >COHORT MATH &amp; SCALABILITY</span
+              >
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 12px;
+                  margin-top: 4px;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 10px 14px;
+                    background: var(--bg);
+                    border: 1px solid var(--border);
+                    border-radius: 10px;
+                  "
+                >
+                  <span style="font-size: 13px; color: var(--fg-muted)"
+                    >Cohort 1 Target (5 Mentors × 10 Students)</span
+                  >
+                  <span class="mono" style="font-weight: 700; color: var(--fg)"
+                    >50 Seats</span
+                  >
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 10px 14px;
+                    background: var(--bg);
+                    border: 1px solid var(--border);
+                    border-radius: 10px;
+                  "
+                >
+                  <span style="font-size: 13px; color: var(--fg-muted)"
+                    >Gross Cohort Volume (50 × 3,000 EGP)</span
+                  >
+                  <span class="mono" style="font-weight: 700; color: var(--fg)"
+                    >150,000 EGP</span
+                  >
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 10px 14px;
+                    background: var(--bg);
+                    border: 1px solid var(--border);
+                    border-radius: 10px;
+                  "
+                >
+                  <span style="font-size: 13px; color: var(--fg-muted)"
+                    >Mentor Payouts (66%)</span
+                  >
+                  <span
+                    class="mono"
+                    style="font-weight: 700; color: var(--secondary-fg)"
+                    >100,000 EGP</span
+                  >
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 10px 14px;
+                    background: var(--secondary-bg);
+                    border: 1px solid rgba(0, 230, 118, 0.35);
+                    border-radius: 10px;
+                  "
+                >
+                  <span
+                    style="font-size: 13px; font-weight: 700; color: var(--fg)"
+                    >Morshed Net Cohort Revenue (34%)</span
+                  >
+                  <span
+                    class="mono"
+                    style="font-weight: 700; color: var(--primary)"
+                    >50,000 EGP</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="card"
+            style="
+              padding: 14px 20px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <span style="font-size: 13px; color: var(--fg-muted)">
+              <strong style="color: var(--fg)">Upside Levers:</strong> Standard
+              pricing moves to 5,000 EGP post-pilot · Referral rewards program ·
+              GCC cohort tier (1,500–2,200 SAR / student) · Verified Talent Pool
+              B2B hiring pipeline.
+            </span>
+            <span class="tag tag-green">ZERO INVENTORY RISK</span>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>05 · Business Model</span>
+          <span
+            >Upfront manual verification in Cohort 1 eliminates payment gateway
+            drag before automated checkout.</span
+          >
+          <span>06 / 11</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: 6. COMPETITION ==================== -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span>06 · COMPETITION &amp;
+            POSITIONING</span
+          >
+          <div class="brand-mini">
+            MORSHED · <span class="arabic">مُرشِد</span>
+          </div>
+        </div>
+
+        <div class="slide-body">
+          <h2 class="slide-title" style="font-size: 31px; margin-bottom: 8px">
+            A More Personal &amp;
+            <span class="highlight">Accountable Alternative</span> to
+            Traditional Tech Learning.
+          </h2>
+          <p
+            class="slide-subtitle"
+            style="margin-bottom: 16px; font-size: 15px"
+          >
+            Differentiating through structured 1-on-1 mentorship, weekly
+            accountability, and capped mentor cohorts.
+          </p>
+
+          <table
+            class="comp-table"
+            style="margin-bottom: 14px; font-size: 12.2px"
+          >
+            <thead>
+              <tr>
+                <th style="padding: 10px 13px">Dimension</th>
+                <th style="padding: 10px 13px">YouTube / Udemy</th>
+                <th style="padding: 10px 13px">Traditional Bootcamps</th>
+                <th style="padding: 10px 13px">Ad-hoc Private Tutoring</th>
+                <th class="morshed-col" style="padding: 10px 13px">
+                  Morshed (<span class="arabic">مُرشِد</span>)
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 600; padding: 9px 13px">
+                  Program Format &amp; Duration
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Self-paced recorded videos
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Group cohorts (varies by provider)
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Ad-hoc calls (no fixed arc)
+                </td>
+                <td class="morshed-col" style="padding: 9px 13px">
+                  Structured 3-month cohort (max 10/mentor)
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight: 600; padding: 9px 13px">
+                  Personalized 1-on-1 Mentorship
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Not included
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Varies by provider (group-centric)
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  1-on-1, unstructured
+                </td>
+                <td class="morshed-col" style="padding: 9px 13px">
+                  Dedicated 1-on-1 industry mentor &amp; roadmap
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight: 600; padding: 9px 13px">
+                  Weekly Sessions &amp; Accountability
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Self-managed
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Group lecture schedule
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  On-demand scheduling
+                </td>
+                <td class="morshed-col" style="padding: 9px 13px">
+                  Weekly sessions &amp; milestone tracking
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight: 600; padding: 9px 13px">
+                  Practical Tasks &amp; Project Reviews
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Self-guided exercises
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Standardized group projects
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Varies by tutor
+                </td>
+                <td class="morshed-col" style="padding: 9px 13px">
+                  Practical tasks, deliverables &amp; reviews
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight: 600; padding: 9px 13px">
+                  Personalized Feedback &amp; Career Guidance
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Not included
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Varies by provider
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Depends on individual tutor
+                </td>
+                <td class="morshed-col" style="padding: 9px 13px">
+                  Continuous feedback &amp; career direction
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight: 600; padding: 9px 13px">Pricing</td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Free – paid per course
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Varies by provider
+                </td>
+                <td style="color: var(--fg-muted); padding: 9px 13px">
+                  Hourly rate (varies by tutor)
+                </td>
+                <td
+                  class="morshed-col"
+                  style="color: var(--primary); padding: 9px 13px"
+                >
+                  EGP 3,000 (Cohort 1 · 3 months)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="grid-3">
+            <div class="card" style="padding: 12px 16px">
+              <div
+                class="card-title"
+                style="font-size: 13.5px; margin-bottom: 4px"
+              >
+                Dedicated 1-on-1 Structure
+              </div>
+              <p class="card-text" style="font-size: 12px">
+                Combines a personalized learning roadmap, practical
+                deliverables, and ongoing feedback in one workspace.
+              </p>
+            </div>
+            <div class="card" style="padding: 12px 16px">
+              <div
+                class="card-title"
+                style="font-size: 13.5px; margin-bottom: 4px"
+              >
+                Quality-Protected Capacity
+              </div>
+              <p class="card-text" style="font-size: 12px">
+                Maximum of 10 students per mentor ensures active practitioners
+                can maintain meaningful 1-on-1 attention.
+              </p>
+            </div>
+            <div class="card" style="padding: 12px 16px">
+              <div
+                class="card-title"
+                style="font-size: 13.5px; margin-bottom: 4px"
+              >
+                Consistent Weekly Rhythm
+              </div>
+              <p class="card-text" style="font-size: 12px">
+                Weekly sessions, progress tracking, and mentor-reviewed
+                milestones keep learners moving forward.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>06 · Competition</span>
+          <span
+            >Positioning: Structured 1-on-1 mentorship and continuous
+            accountability rather than passive content.</span
+          >
+          <span>07 / 11</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: 7. TRACTION ==================== -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span>07 · TRACTION &amp; CURRENT
+            EXECUTION</span
+          >
+          <div class="brand-mini">
+            MORSHED · <span class="arabic">مُرشِد</span>
+          </div>
+        </div>
+
+        <div class="slide-body">
+          <h2 class="slide-title">
+            Built, Shipped &amp;
+            <span class="highlight">Live Before Raising a Single Pound.</span>
+          </h2>
+          <p class="slide-subtitle">
+            Morshed is already deployed as a live production web platform,
+            moving actively toward its first cohort.
+          </p>
+
+          <div class="grid-4" style="margin-bottom: 20px">
+            <div class="card-emerald">
+              <div class="stat-num">LIVE</div>
+              <div class="stat-label">
+                Production platform deployed at <strong>morshed.org</strong>.
+              </div>
+            </div>
+            <div class="card-emerald">
+              <div class="stat-num">5</div>
+              <div class="stat-label">
+                Core Tech Tracks listed on the platform.
+              </div>
+            </div>
+            <div class="card-emerald">
+              <div class="stat-num">90 Days</div>
+              <div class="stat-label">
+                Structured 3-month mentorship experience.
+              </div>
+            </div>
+            <div class="card-emerald">
+              <div class="stat-num">2</div>
+              <div class="stat-label">
+                Languages supported natively (English &amp; Arabic).
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">
+                <span class="num-circle">✓</span> Selected Mentor Profiles
+                (morshed.org/mentors)
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 9px;
+                  margin-top: 10px;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 9px 14px;
+                    background: var(--bg);
+                    border: 1px solid var(--border);
+                    border-radius: 10px;
+                  "
+                >
+                  <div>
+                    <div style="font-size: 14px; font-weight: 700">
+                      Abdelrahman Hegazy
+                    </div>
+                    <div style="font-size: 12px; color: var(--fg-muted)">
+                      Flutter Development
+                    </div>
+                  </div>
+                  <span class="tag tag-green">FEATURED PROFILE</span>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 9px 14px;
+                    background: var(--bg);
+                    border: 1px solid var(--border);
+                    border-radius: 10px;
+                  "
+                >
+                  <div>
+                    <div style="font-size: 14px; font-weight: 700">
+                      Ahmed Ashraf
+                    </div>
+                    <div style="font-size: 12px; color: var(--fg-muted)">
+                      Machine Learning
+                    </div>
+                  </div>
+                  <span class="tag tag-green">FEATURED PROFILE</span>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 9px 14px;
+                    background: var(--bg);
+                    border: 1px solid var(--border);
+                    border-radius: 10px;
+                  "
+                >
+                  <div>
+                    <div style="font-size: 14px; font-weight: 700">
+                      Zeinab Ayash
+                    </div>
+                    <div style="font-size: 12px; color: var(--fg-muted)">
+                      Power BI &amp; SQL (Data Analysis)
+                    </div>
+                  </div>
+                  <span class="tag tag-green">FEATURED PROFILE</span>
+                </div>
+                <div
+                  style="
+                    font-size: 11.5px;
+                    color: var(--fg-muted);
+                    padding-top: 2px;
+                  "
+                >
+                  Selected profiles shown — industry mentor network growing
+                  across Web, Mobile, AI, Data &amp; Cybersecurity.
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span class="num-circle">⚙</span> Shipped Infrastructure &amp;
+                Readiness
+              </div>
+              <ul class="list-clean" style="margin-top: 10px">
+                <li>
+                  <span class="check">✓</span
+                  ><span
+                    ><strong>Full Web Platform:</strong> Student Dashboard,
+                    Mentor Portal, Track Pages, Pricing &amp; Early-Access
+                    Flow.</span
+                  >
+                </li>
+                <li>
+                  <span class="check">✓</span
+                  ><span
+                    ><strong>Operations &amp; Trust:</strong> Refund &amp;
+                    Cancellation Policy, Admin Payment Verification Workflow
+                    &amp; WhatsApp Support.</span
+                  >
+                </li>
+                <li>
+                  <span class="check">✓</span
+                  ><span
+                    ><strong>Growth Engine:</strong> Built-in Referral System
+                    &amp; Mentor Onboarding Funnel live on site.</span
+                  >
+                </li>
+                <li>
+                  <span class="check">✓</span
+                  ><span
+                    ><strong>Founder Track Record:</strong> Co-founders
+                    previously trained 50+ students in Flutter &amp;
+                    Cybersecurity prior to launch.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>07 · Traction</span>
+          <span
+            >Platform live at morshed.org · Moving actively toward Cohort 1
+            launch.</span
+          >
+          <span>08 / 11</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: 8. GO-TO-MARKET ==================== -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span>08 · GO-TO-MARKET STRATEGY</span
+          >
+          <div class="brand-mini">
+            MORSHED · <span class="arabic">مُرشِد</span>
+          </div>
+        </div>
+
+        <div class="slide-body">
+          <h2 class="slide-title" style="font-size: 32px">
+            A Content-Led,
+            <span class="highlight">Community-Driven Growth Strategy</span>
+            Across Egyptian Universities.
+          </h2>
+          <p class="slide-subtitle" style="margin-bottom: 18px">
+            Planned multi-channel acquisition engine designed to build trust,
+            activate university communities, and convert Cohort 1 learners.
+          </p>
+
+          <div class="grid-4" style="margin-bottom: 18px; gap: 14px">
+            <div class="card" style="padding: 16px 17px">
+              <span class="tag tag-green" style="margin-bottom: 8px"
+                >CHANNEL 01</span
+              >
+              <div class="card-title" style="font-size: 14px; line-height: 1.3">
+                Founder-Led Content &amp; Build in Public
+              </div>
+              <p class="card-text" style="font-size: 12px; line-height: 1.45">
+                Publishing short-form videos and educational content through
+                Morshed's official social media channels, including Instagram,
+                TikTok, and LinkedIn. Sharing the startup-building journey,
+                student career challenges, mentor stories, and practical tech
+                content to build awareness and attract potential students.
+              </p>
+            </div>
+            <div class="card" style="padding: 16px 17px">
+              <span class="tag tag-green" style="margin-bottom: 8px"
+                >CHANNEL 02</span
+              >
+              <div class="card-title" style="font-size: 14px; line-height: 1.3">
+                University Campus Ambassador Program
+              </div>
+              <p class="card-text" style="font-size: 12px; line-height: 1.45">
+                Building a campus ambassador network across Egyptian
+                universities, starting with active student communities and
+                university clubs. Ambassadors will promote Morshed within their
+                universities using trackable referral links and codes, receiving
+                a commission for every successfully converted paying student
+                they refer.
+              </p>
+            </div>
+            <div class="card" style="padding: 16px 17px">
+              <span class="tag tag-green" style="margin-bottom: 8px"
+                >CHANNEL 03</span
+              >
+              <div class="card-title" style="font-size: 14px; line-height: 1.3">
+                Micro-Influencer &amp; Tech Creator Partnerships
+              </div>
+              <p class="card-text" style="font-size: 12px; line-height: 1.45">
+                Collaborating with small and mid-sized Egyptian tech content
+                creators and niche influencers to produce authentic videos,
+                posts, and promotional content. Each creator will receive a
+                unique referral link or code and performance-based commission
+                for every paying student acquired through their audience.
+              </p>
+            </div>
+            <div class="card" style="padding: 16px 17px">
+              <span class="tag tag-green" style="margin-bottom: 8px"
+                >CHANNEL 04</span
+              >
+              <div class="card-title" style="font-size: 14px; line-height: 1.3">
+                University Events &amp; Student Activities
+              </div>
+              <p class="card-text" style="font-size: 12px; line-height: 1.45">
+                Participating in university events, technology exhibitions,
+                student activities, technical communities, and campus workshops
+                to introduce Morshed directly to students, build relationships,
+                and generate qualified leads.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-emerald" style="padding: 14px 20px">
+            <div
+              style="
+                font-size: 11.5px;
+                font-family: &quot;JetBrains Mono&quot;, monospace;
+                color: var(--primary);
+                font-weight: 700;
+                margin-bottom: 9px;
+              "
+            >
+              COHORT 1 ACQUISITION FUNNEL
+            </div>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+                align-items: stretch;
+                gap: 9px;
+              "
+            >
+              <div
+                style="
+                  background: var(--bg);
+                  border: 1px solid var(--border);
+                  padding: 10px 13px;
+                  border-radius: 10px;
+                "
+              >
+                <div
+                  style="
+                    font-size: 12.5px;
+                    font-weight: 700;
+                    margin-bottom: 2px;
+                  "
+                >
+                  1. Build Awareness
+                </div>
+                <div style="font-size: 11px; color: var(--fg-muted)">
+                  Founder-led videos, educational content, and mentor
+                  announcements.
+                </div>
+              </div>
+              <span
+                style="
+                  color: var(--primary);
+                  font-weight: 700;
+                  align-self: center;
+                "
+                >→</span
+              >
+              <div
+                style="
+                  background: var(--bg);
+                  border: 1px solid var(--border);
+                  padding: 10px 13px;
+                  border-radius: 10px;
+                "
+              >
+                <div
+                  style="
+                    font-size: 12.5px;
+                    font-weight: 700;
+                    margin-bottom: 2px;
+                  "
+                >
+                  2. Activate Communities
+                </div>
+                <div style="font-size: 11px; color: var(--fg-muted)">
+                  Campus ambassadors and micro-influencer partnerships.
+                </div>
+              </div>
+              <span
+                style="
+                  color: var(--primary);
+                  font-weight: 700;
+                  align-self: center;
+                "
+                >→</span
+              >
+              <div
+                style="
+                  background: var(--bg);
+                  border: 1px solid var(--border);
+                  padding: 10px 13px;
+                  border-radius: 10px;
+                "
+              >
+                <div
+                  style="
+                    font-size: 12.5px;
+                    font-weight: 700;
+                    margin-bottom: 2px;
+                  "
+                >
+                  3. Generate Referrals &amp; Leads
+                </div>
+                <div style="font-size: 11px; color: var(--fg-muted)">
+                  Trackable referral links, promo codes, university events &amp;
+                  activities.
+                </div>
+              </div>
+              <span
+                style="
+                  color: var(--primary);
+                  font-weight: 700;
+                  align-self: center;
+                "
+                >→</span
+              >
+              <div
+                style="
+                  background: var(--secondary-bg);
+                  border: 1px solid rgba(0, 230, 118, 0.4);
+                  padding: 10px 13px;
+                  border-radius: 10px;
+                "
+              >
+                <div
+                  style="
+                    font-size: 12.5px;
+                    font-weight: 700;
+                    color: var(--primary);
+                    margin-bottom: 2px;
+                  "
+                >
+                  4. Convert &amp; Enroll
+                </div>
+                <div style="font-size: 11px; color: var(--secondary-fg)">
+                  Early-access registrations, personalized follow-ups, and
+                  Cohort 1 enrollment.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>08 · Go-to-Market</span>
+          <span
+            >Planned growth strategy built around Morshed's live referral system
+            and university outreach.</span
+          >
+          <span>09 / 11</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: 9. TEAM ==================== -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span>09 · FOUNDING TEAM</span
+          >
+          <div class="brand-mini">
+            MORSHED · <span class="arabic">مُرشِد</span>
+          </div>
+        </div>
+
+        <div class="slide-body">
+          <h2 class="slide-title" style="font-size: 33px; margin-bottom: 8px">
+            Technical, Security-First Builders
+            <span class="highlight">Shipping From Aswan.</span>
+          </h2>
+          <p
+            class="slide-subtitle"
+            style="margin-bottom: 18px; font-size: 15px"
+          >
+            Hands-on engineers who built the product themselves and personally
+            lived the exact mentorship gap we are solving.
+          </p>
+
+          <div class="grid-3" style="margin-bottom: 16px; gap: 15px">
+            <!-- LEFT: CTO -->
+            <div
+              class="card-emerald"
+              style="padding: 18px 19px; display: flex; flex-direction: column"
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: flex-start;
+                  gap: 8px;
+                  margin-bottom: 10px;
+                "
+              >
+                <div>
+                  <h3
+                    style="font-size: 19px; font-weight: 800; line-height: 1.2"
+                  >
+                    Ebrahim Hassan
+                  </h3>
+                  <div
+                    style="
+                      font-size: 12.5px;
+                      font-weight: 700;
+                      color: var(--primary);
+                      margin-top: 2px;
+                    "
+                  >
+                    Co-founder &amp; CTO
+                  </div>
+                </div>
+                <span
+                  class="tag tag-green"
+                  style="font-size: 10px; padding: 3px 7px"
+                  >ARCHITECTURE &amp; TECH</span
+                >
+              </div>
+              <p
+                class="card-text"
+                style="font-size: 12px; line-height: 1.45; margin-bottom: 11px"
+              >
+                Software Engineer focused on Cybersecurity with hands-on bug
+                bounty experience and deep passion for project-based technical
+                mentorship.
+              </p>
+              <ul class="list-clean" style="gap: 7px">
+                <li style="font-size: 11.8px; line-height: 1.4">
+                  <span class="check">▸</span
+                  ><span
+                    ><strong>Ranked #23 in Egypt</strong> on February's VDP
+                    leaderboard; reported bugs across multiple programs.</span
+                  >
+                </li>
+                <li style="font-size: 11.8px; line-height: 1.4">
+                  <span class="check">▸</span
+                  ><span
+                    ><strong>Trained &amp; led 50+ students</strong> in Flutter
+                    and Cybersecurity through practical projects.</span
+                  >
+                </li>
+                <li style="font-size: 11.8px; line-height: 1.4">
+                  <span class="check">▸</span
+                  ><span
+                    >Leads Morshed's system architecture, security, and full
+                    mentorship infrastructure.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- CENTER: CEO -->
+            <div
+              class="card-emerald"
+              style="padding: 18px 19px; display: flex; flex-direction: column"
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: flex-start;
+                  gap: 8px;
+                  margin-bottom: 10px;
+                "
+              >
+                <div>
+                  <h3
+                    style="font-size: 19px; font-weight: 800; line-height: 1.2"
+                  >
+                    Omar Esam
+                  </h3>
+                  <div
+                    style="
+                      font-size: 12.5px;
+                      font-weight: 700;
+                      color: var(--primary);
+                      margin-top: 2px;
+                    "
+                  >
+                    Co-founder &amp; CEO
+                  </div>
+                </div>
+                <span
+                  class="tag tag-green"
+                  style="font-size: 10px; padding: 3px 7px"
+                  >PRODUCT &amp; GROWTH</span
+                >
+              </div>
+              <p
+                class="card-text"
+                style="font-size: 12px; line-height: 1.45; margin-bottom: 11px"
+              >
+                Cybersecurity Engineer &amp; AI-Augmented Software Engineer with
+                a Computer Science foundation focusing on offensive security,
+                vulnerability research, and Cloud IAM.
+              </p>
+              <ul class="list-clean" style="gap: 7px">
+                <li style="font-size: 11.8px; line-height: 1.4">
+                  <span class="check">▸</span
+                  ><span
+                    >Reported
+                    <strong>20+ security vulnerabilities</strong> across
+                    HackerOne &amp; Bugcrowd.</span
+                  >
+                </li>
+                <li style="font-size: 11.8px; line-height: 1.4">
+                  <span class="check">▸</span
+                  ><span
+                    >Applies AI-augmented engineering to ship &amp; refine
+                    product systems rapidly.</span
+                  >
+                </li>
+                <li style="font-size: 11.8px; line-height: 1.4">
+                  <span class="check">▸</span
+                  ><span
+                    >Leads vision, GTM execution, mentor partnerships &amp;
+                    hands-on platform development.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- RIGHT: COO -->
+            <div
+              class="card-emerald"
+              style="padding: 18px 19px; display: flex; flex-direction: column"
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: flex-start;
+                  gap: 8px;
+                  margin-bottom: 10px;
+                "
+              >
+                <div>
+                  <h3
+                    style="font-size: 19px; font-weight: 800; line-height: 1.2"
+                  >
+                    Ali Yahia
+                  </h3>
+                  <div
+                    style="
+                      font-size: 12.5px;
+                      font-weight: 700;
+                      color: var(--primary);
+                      margin-top: 2px;
+                    "
+                  >
+                    Co-founder &amp; COO
+                  </div>
+                </div>
+                <span
+                  class="tag tag-green"
+                  style="font-size: 10px; padding: 3px 7px"
+                  >OPERATIONS &amp; EXECUTION</span
+                >
+              </div>
+              <p
+                class="card-text"
+                style="font-size: 12px; line-height: 1.45; margin-bottom: 11px"
+              >
+                Product Builder with experience in AI/ML, Software Development,
+                and Cybersecurity, focused on product execution and operations.
+              </p>
+              <ul class="list-clean" style="gap: 7px">
+                <li style="font-size: 11.8px; line-height: 1.4">
+                  <span class="check">▸</span
+                  ><span
+                    ><strong>AI &amp; Computer Vision:</strong> Built MoodLens
+                    and CarDamage AI.</span
+                  >
+                </li>
+                <li style="font-size: 11.8px; line-height: 1.4">
+                  <span class="check">▸</span
+                  ><span
+                    ><strong>Cybersecurity &amp; ML:</strong> Co-developed
+                    SENTINEL-X, an ML-based Network Intrusion Detection
+                    System.</span
+                  >
+                </li>
+                <li style="font-size: 11.8px; line-height: 1.4">
+                  <span class="check">▸</span
+                  ><span
+                    ><strong>Operations &amp; Execution:</strong> Leads
+                    Morshed's operational execution and team coordination.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div
+            class="card"
+            style="
+              padding: 12px 20px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <span style="font-size: 13px; color: var(--fg-muted)"
+              ><strong style="color: var(--fg)">Why Us:</strong> Zero
+              outsourcing cost — founders build, secure, operate, market, and
+              recruit mentors directly with skin in the game.</span
+            >
+            <span class="tag">ASWAN, EGYPT · REMOTE-FIRST</span>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>09 · Team</span>
+          <span
+            >3 Co-founders covering Technology, Product/Growth &amp; Operations
+            · morshed.org/about</span
+          >
+          <span>10 / 11</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: 10. VISION & ASK ==================== -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span>10 · VISION &amp; THE ASK</span
+          >
+          <div class="brand-mini">
+            MORSHED · <span class="arabic">مُرشِد</span>
+          </div>
+        </div>
+
+        <div class="slide-body">
+          <h2 class="slide-title" style="font-size: 32px; margin-bottom: 6px">
+            Becoming the
+            <span class="highlight">Trusted Mentorship-to-Hiring Layer</span>
+            for MENA Tech.
+          </h2>
+          <p
+            class="slide-subtitle"
+            style="margin-bottom: 15px; font-size: 14.5px"
+          >
+            Proving conversion and student outcomes in Egypt first, then
+            unlocking high-margin GCC cohorts and employer hiring pipelines.
+          </p>
+
+          <div class="grid-3" style="margin-bottom: 15px; gap: 14px">
+            <div class="card" style="padding: 15px 17px">
+              <span class="tag tag-green" style="margin-bottom: 6px"
+                >PHASE 1 · MONTHS 1–3</span
+              >
+              <div
+                class="card-title"
+                style="font-size: 14.5px; margin-bottom: 5px"
+              >
+                Prove Cohort 1 in Egypt
+              </div>
+              <p class="card-text" style="font-size: 12px; line-height: 1.45">
+                Launch Cohort 1 in Egypt (target: 5 mentors, 50 students, 150K
+                EGP GMV), validate Daily Stand-ups &amp; Weekly Gates, and
+                document graduate outcomes.
+              </p>
+            </div>
+            <div class="card" style="padding: 15px 17px">
+              <span class="tag" style="margin-bottom: 6px"
+                >PHASE 2 · MONTHS 4–9</span
+              >
+              <div
+                class="card-title"
+                style="font-size: 14.5px; margin-bottom: 5px"
+              >
+                Scale &amp; Automate
+              </div>
+              <p class="card-text" style="font-size: 12px; line-height: 1.45">
+                Expand the active mentor base, integrate automated
+                payments/installments, ship mobile companion features, and roll
+                out Verified Graduate Talent Profiles.
+              </p>
+            </div>
+            <div class="card" style="padding: 15px 17px">
+              <span class="tag" style="margin-bottom: 6px"
+                >PHASE 3 · MONTHS 10–18</span
+              >
+              <div
+                class="card-title"
+                style="font-size: 14.5px; margin-bottom: 5px"
+              >
+                GCC &amp; Employer Pipeline
+              </div>
+              <p class="card-text" style="font-size: 12px; line-height: 1.45">
+                Expand into Saudi Arabia &amp; UAE with GCC-based mentors
+                (higher-tier cohorts) and connect vetted graduates with regional
+                hiring teams.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-emerald" style="padding: 16px 20px">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 16px;
+                margin-bottom: 12px;
+              "
+            >
+              <div>
+                <div
+                  style="
+                    font-size: 11px;
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    color: var(--primary);
+                    font-weight: 700;
+                    letter-spacing: 0.06em;
+                  "
+                >
+                  THE ASK – WHAT WE NEED TO ACCELERATE MORSHED
+                </div>
+                <div
+                  style="
+                    font-size: 13px;
+                    color: var(--fg-muted);
+                    margin-top: 3px;
+                  "
+                >
+                  Funding, strategic guidance, market access, and corporate
+                  partnerships to execute our first cohorts and scale across
+                  Egypt and the GCC.
+                </div>
+              </div>
+              <span class="tag tag-green" style="flex-shrink: 0"
+                >WE INNOVATE STAR · SUPPORT PRIORITIES</span
+              >
+            </div>
+
+            <div class="grid-4" style="gap: 12px">
+              <div
+                style="
+                  background: var(--bg);
+                  border: 1px solid var(--border);
+                  border-radius: 10px;
+                  padding: 12px 13px;
+                "
+              >
+                <div
+                  style="
+                    font-size: 12.5px;
+                    font-weight: 700;
+                    color: var(--primary);
+                    margin-bottom: 5px;
+                  "
+                >
+                  01 · Funding
+                </div>
+                <div
+                  style="
+                    font-size: 11.5px;
+                    color: var(--fg-muted);
+                    line-height: 1.42;
+                  "
+                >
+                  Financial support to strengthen platform infrastructure,
+                  accelerate Cohort 1 execution, support content production,
+                  improve payment infrastructure, and fund early customer
+                  acquisition activities.
+                </div>
+              </div>
+              <div
+                style="
+                  background: var(--bg);
+                  border: 1px solid var(--border);
+                  border-radius: 10px;
+                  padding: 12px 13px;
+                "
+              >
+                <div
+                  style="
+                    font-size: 12.5px;
+                    font-weight: 700;
+                    color: var(--primary);
+                    margin-bottom: 5px;
+                  "
+                >
+                  02 · Mentorship
+                </div>
+                <div
+                  style="
+                    font-size: 11.5px;
+                    color: var(--fg-muted);
+                    line-height: 1.42;
+                  "
+                >
+                  Experienced business and technical guidance in marketplace
+                  operations, pricing strategy, unit economics, product
+                  development, customer retention, and scaling an early-stage
+                  EdTech platform.
+                </div>
+              </div>
+              <div
+                style="
+                  background: var(--bg);
+                  border: 1px solid var(--border);
+                  border-radius: 10px;
+                  padding: 12px 13px;
+                "
+              >
+                <div
+                  style="
+                    font-size: 12.5px;
+                    font-weight: 700;
+                    color: var(--primary);
+                    margin-bottom: 5px;
+                  "
+                >
+                  03 · Market Access
+                </div>
+                <div
+                  style="
+                    font-size: 11.5px;
+                    color: var(--fg-muted);
+                    line-height: 1.42;
+                  "
+                >
+                  Access to Telecom Egypt's ecosystem, potential users,
+                  university communities, and relevant distribution channels to
+                  validate Morshed's model, reach more students, and expand
+                  across Egypt.
+                </div>
+              </div>
+              <div
+                style="
+                  background: var(--bg);
+                  border: 1px solid var(--border);
+                  border-radius: 10px;
+                  padding: 12px 13px;
+                "
+              >
+                <div
+                  style="
+                    font-size: 12.5px;
+                    font-weight: 700;
+                    color: var(--primary);
+                    margin-bottom: 5px;
+                  "
+                >
+                  04 · Corporate Partners
+                </div>
+                <div
+                  style="
+                    font-size: 11.5px;
+                    color: var(--fg-muted);
+                    line-height: 1.42;
+                  "
+                >
+                  Strategic partnerships with Telecom Egypt and other relevant
+                  corporate organizations to explore pilot opportunities,
+                  collaborative initiatives, B2B opportunities, and connections
+                  to the wider technology industry.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>10 · Vision &amp; Ask · Ready to Connect</span>
+          <span
+            >Omar Esam (+20 102 537 7219) · Ebrahim Hassan (+20 114 304 0409) ·
+            morshed.org</span
+          >
+          <span>11 / 11</span>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      let currentIndex = 0;
+      let presentMode = false;
+
+      function updateCounter() {
+        const counter = document.getElementById("slideCounter");
+        if (!presentMode) {
+          counter.textContent = `ALL / ${slides.length}`;
+        } else {
+          counter.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${slides.length}`;
+        }
+      }
+
+      function showSlide(idx) {
+        currentIndex = Math.max(0, Math.min(idx, slides.length - 1));
+        slides.forEach((s, i) =>
+          s.classList.toggle("active", i === currentIndex),
+        );
+        updateCounter();
+      }
+
+      function toggleMode() {
+        presentMode = !presentMode;
+        document.body.classList.toggle("present-mode", presentMode);
+        document.getElementById("modeToggleBtn").textContent = presentMode
+          ? "Show All Slides"
+          : "Presentation Mode";
+        if (presentMode) {
+          showSlide(currentIndex);
+        } else {
+          updateCounter();
+        }
+      }
+
+      function nextSlide() {
+        if (!presentMode) toggleMode();
+        showSlide(currentIndex + 1);
+      }
+
+      function prevSlide() {
+        if (!presentMode) toggleMode();
+        showSlide(currentIndex - 1);
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "PageDown") {
+          if (presentMode) nextSlide();
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          if (presentMode) prevSlide();
+        }
+      });
+
+      updateCounter();
+    </script>
+  </body>
+</html>
