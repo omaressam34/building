@@ -562,6 +562,70 @@
           break-after: auto !important;
         }
       }
+    
+      /* Reflow the deck for phones and tablets. Print retains the 16:9 canvas. */
+      @media screen and (max-width: 1100px) {
+        html, body { overflow-x: clip; }
+        .toolbar {
+          position: sticky;
+          height: auto;
+          min-height: 56px;
+          padding: 8px 14px;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+        .toolbar-controls { gap: 6px; flex-wrap: wrap; }
+        .deck-stage, body.present-mode .deck-stage {
+          padding: 16px 12px 32px;
+          min-height: 0;
+          gap: 16px;
+          justify-content: flex-start;
+        }
+        .slide {
+          width: 100%;
+          height: auto;
+          min-height: 0;
+          padding: 24px;
+          gap: 18px;
+          border-radius: 14px;
+        }
+        .slide-body { min-width: 0; }
+        .slide-header, .slide-footer { flex-wrap: wrap; gap: 8px; }
+        .slide svg { max-width: 100%; }
+        .grid-3, .grid-4, .grid-5 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media screen and (max-width: 600px) {
+        .toolbar { padding: 8px 10px; }
+        .toolbar-left { gap: 7px; }
+        .toolbar-title { font-size: 12px; }
+        .toolbar-badge { display: none; }
+        .toolbar-controls { width: 100%; justify-content: space-between; gap: 4px; }
+        .toolbar .btn { padding: 7px 8px; font-size: 11px; }
+        .slide-counter { min-width: 45px; font-size: 10px; }
+        .deck-stage, body.present-mode .deck-stage { padding: 10px 8px 24px; }
+        .slide { padding: 18px 14px; gap: 14px; }
+        .slide-header { margin-bottom: 4px; }
+        .slide-title { font-size: 25px; }
+        .slide-subtitle { font-size: 15px; margin-bottom: 16px; }
+        .slide h1 { font-size: 36px !important; }
+        .slide h2 { font-size: 25px !important; }
+        .slide h3 { font-size: 20px !important; }
+        .grid-2, .grid-3, .grid-4, .grid-5,
+        .slide [style*="grid-template-columns"] {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+        .slide [style*="display: flex"] { flex-wrap: wrap !important; }
+        .slide * { min-width: 0; overflow-wrap: anywhere; }
+        .card, .card-emerald, .card-danger { padding: 14px; }
+        .card-text, .list-clean li { font-size: 14px; }
+        table.comp-table { display: block; overflow-x: auto; }
+        .comp-table th, .comp-table td { padding: 9px; }
+        .slide [style*="grid-template-columns"] > span { display: none; }
+      }
+
     </style>
   </head>
   <body>
@@ -2560,6 +2624,9 @@
           s.classList.toggle("active", i === currentIndex),
         );
         updateCounter();
+        if (presentMode && window.matchMedia("(max-width: 1100px)").matches) {
+          window.scrollTo(0, 0);
+        }
       }
 
       function toggleMode() {
